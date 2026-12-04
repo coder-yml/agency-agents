@@ -125,20 +125,32 @@ const usersWithPosts = await db.query(`
 
 4. **安全迁移**
 ```sql
--- ✅ 好做法：无锁的可逆迁移
+-- ✅ 好做法：可逆迁移，限制锁等待时间，并以非阻塞方式构建索引
+
+-- UP，第 1 步：在独立的短事务中添加列。
+-- ADD COLUMN 仍会短暂获取 ACCESS EXCLUSIVE 锁，因此要限制它最多等待多久；
+-- 否则它会排在长事务后面，并阻塞其后的每条查询。
+-- 常量 DEFAULT 在 PostgreSQL 11+ 上只改元数据（不会重写表）。
 BEGIN;
-
--- 添加带默认值的列（PostgreSQL 11+ 不会重写表）
-ALTER TABLE posts 
+SET LOCAL lock_timeout = '1s';
+ALTER TABLE posts
 ADD COLUMN view_count INTEGER NOT NULL DEFAULT 0;
-
--- 并发添加索引（不锁表）
 COMMIT;
-CREATE INDEX CONCURRENTLY idx_posts_view_count 
+
+-- UP，第 2 步：在事务块之外构建索引（CONCURRENTLY 不能在事务内运行）。
+-- 读写可以继续，但构建仍可能失败并留下 INVALID 索引：重试前先删除它。
+CREATE INDEX CONCURRENTLY idx_posts_view_count
 ON posts(view_count DESC);
 
--- ❌ 坏做法：迁移期间锁表
-ALTER TABLE posts ADD COLUMN view_count INTEGER;
+-- DOWN：按相反顺序回滚。
+DROP INDEX CONCURRENTLY IF EXISTS idx_posts_view_count;
+
+BEGIN;
+SET LOCAL lock_timeout = '1s';
+ALTER TABLE posts DROP COLUMN IF EXISTS view_count;
+COMMIT;
+
+-- ❌ 坏做法：普通 CREATE INDEX 会在整个构建期间阻塞对 posts 的写入
 CREATE INDEX idx_posts_view_count ON posts(view_count);
 ```
 
@@ -179,7 +191,7 @@ const pooledUrl = transactionPoolUrl(process.env.DATABASE_URL);
 3. **避免 SELECT \***：只获取需要的列
 4. **使用连接池**：绝不为每个请求打开连接
 5. **迁移必须可逆**：始终编写 DOWN 迁移
-6. **绝不在生产环境锁表**：对索引使用 CONCURRENTLY
+6. **为生产环境的锁设定预算**：在 DDL 上设置较短的 `lock_timeout`，并对索引使用 CONCURRENTLY
 7. **防止 N+1 查询**：使用 JOIN 或批量加载
 8. **监控慢查询**：设置 `pg_stat_statements` 或 Supabase 日志
 

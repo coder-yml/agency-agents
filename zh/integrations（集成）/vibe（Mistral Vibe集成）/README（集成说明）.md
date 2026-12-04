@@ -80,8 +80,8 @@ Use the Code Reviewer agent to analyze this pull request.
 只安装特定 division 或 agent：
 
 ```bash
-# 仅安装 Division 1 的 agents
-./scripts/install.sh --tool vibe --division 1
+# 仅安装 engineering 分部
+./scripts/install.sh --tool vibe --division engineering
 
 # 仅安装 code-reviewer agent
 ./scripts/install.sh --tool vibe --agent code-reviewer

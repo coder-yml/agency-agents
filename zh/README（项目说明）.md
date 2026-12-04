@@ -622,7 +622,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 
 ### 场景 5：完整的 Agency 产品发现
 
-**你的团队**：全部 8 个分部并行围绕同一使命协作。
+**你的团队**：来自多个 [分部](../divisions.json) 的专家并行围绕同一使命协作。
 
 请参见 **[Nexus Spatial Discovery Exercise](examples（示例）/nexus-spatial-discovery（NEXUS空间探索）.md)** —— 一个完整示例，其中 8 个 agent（Product Trend Researcher、Backend Architect、Brand Guardian、Growth Hacker、Support Responder、UX Researcher、Project Shepherd 和 XR Interface Architect）同时部署，以评估一个软件机会，并产出统一的产品计划，涵盖市场验证、技术架构、品牌战略、go-to-market、支持系统、UX 研究、项目执行和空间 UI 设计。
 

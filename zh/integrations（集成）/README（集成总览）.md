@@ -19,6 +19,7 @@
 - **[Mistral Vibe](vibe（Mistral%20Vibe集成）/README（集成说明）.md)** — 在 `vibe/` 中生成的 `.toml` agents + 提示文件
 - **Osaurus** -- 在 `osaurus/` 中生成的 `SKILL.md` skills
 - **[Hermes](hermes（Hermes集成）/README（集成说明）.md)** -- 生成的 lazy-router 插件
+- **[DeepSeek Harness](#deepseek-harness)** — `dsh/` 中的 `SKILL.md` skills，安装到 `~/.dsh/skills/`
 
 ## 快速安装
 
@@ -248,3 +249,16 @@ cd /your/project && /path/to/agency-agents/scripts/install.sh --tool qwen
 ```
 
 详情请参见 [codex/README.md](codex（Codex集成）/README（集成说明）.md)。
+
+---
+
+## DeepSeek Harness
+
+每个 agent 都会变成一个 DeepSeek Harness（DSH）skill——带 `agency-` 前缀的 `SKILL.md`——并安装到 `~/.dsh/skills/`（可用 `DSH_HOME` 覆盖）。对于项目范围的 skills，在项目根目录运行安装器，并设置 `DSH_SKILLS_DIR=.dsh/skills`。
+
+```bash
+./scripts/convert.sh --tool dsh
+./scripts/install.sh --tool dsh
+```
+
+详情请参见 [dsh/README.md](dsh（DeepSeek%20Harness集成）/README（集成说明）.md)。
