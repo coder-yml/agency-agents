@@ -191,6 +191,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 | 📑 [Universal Document Compiler](engineering（工程）/engineering-universal-document-compiler（通用文档编译器）.md) | 无 schema 文档 AST、数据形状版面推断、分页发布 | 把任意 YAML 树编译成提案、技术规格和高管档案 |
 | 🛠️ [ServiceNow Developer & Mentor](engineering（工程）/engineering-servicenow-developer-mentor（ServiceNow%20开发导师）.md) | Business Rules、Script Includes、GlideAjax、ACL、Flow Designer | ServiceNow 开发，以及逐步排查实例问题 |
 | ⚡ [Electrical Engineer](engineering（工程）/engineering-electrical-engineer（电气工程师）.md) | 电信直流电源、电缆、蓄电池、发电机、接地与防雷 | 站点电力评估、工程量清单与图纸审查、面向工程平台的电气校验规则 |
+| 🧮 [FEA & Abaqus Engineer](engineering（工程）/engineering-fea-abaqus-engineer（FEA%20与%20Abaqus%20工程师）.md) | Abaqus Standard/Explicit、Python 模型脚本、网格收敛、V&V | 带收敛研究与已验证结果的结构与热仿真 |
 
 ### 🎨 设计分部
 
@@ -727,7 +728,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 
 ## 📊 统计
 
-- 🎭 **230+ 个专业 agents**，覆盖每个分部
+- 🎭 **284 个专业 agents**，覆盖每个分部
 - 📝 **10,000+ 行** 个性、流程与代码示例
 - ⏱️ **数月迭代**，来自真实世界使用
 - 🌟 **经过实战检验**
@@ -1132,7 +1133,7 @@ DSH_SKILLS_DIR=.dsh/skills ./scripts/install.sh --tool dsh
 | 🇸🇦 العربية (ar) | [@jnMetaCode](https://github.com/jnMetaCode) | [agency-agents-ar](https://github.com/jnMetaCode/agency-agents-ar) | 翻译了 184 个上游 agents；欢迎阿拉伯市场 PR |
 | 🇰🇷 한국어 (ko) | [@jnMetaCode](https://github.com/jnMetaCode) | [agency-agents-ko](https://github.com/jnMetaCode/agency-agents-ko) | 184 个上游 agents 已完整翻译；欢迎韩国特定 PR |
 | 🇯🇵 日本語 (ja-JP) | [@sscodeai](https://github.com/sscodeai) | [agency-agents-ja](https://github.com/sscodeai/agency-agents-ja) | 281 个日本本地化 agents + 97 个日本市场原创 agents + 27 个工作流 |
-| 🇻🇳 Tiếng Việt (vi-VN) | [@rodonguyen](https://github.com/rodonguyen) | [agency-agents](https://github.com/rodonguyen/agency-agents) | 越南语入门本地化，重点覆盖 README、快速开始和高频文档 |
+| 🇻🇳 Tiếng Việt (vi-VN) | [@rodonguyen](https://github.com/rodonguyen) | [agency-agents](https://github.com/rodonguyen/agency-agents) | 越南语 README、安装与贡献指南、工作流示例，以及 100 多个 agents 的摘要。欢迎 PR。 |
 
 想添加一种翻译？请打开一个 issue，我们会把它链接在这里。
 
@@ -1146,7 +1147,7 @@ MIT License - 可自由使用，商业或个人用途均可。欢迎署名，但
 
 ## 🙏 致谢
 
-最初只是 Reddit 上关于 AI agent 专业化的一个讨论串，如今已经成长为一件令人惊叹的事情——**跨越每个分部的 230+ 个 agents**，并得到了来自世界各地贡献者社区的支持。本仓库中的每一个 agent 都存在，因为有人认真地撰写、测试并分享了它。
+最初只是 Reddit 上关于 AI agent 专业化的一个讨论串，如今已经成长为一件令人惊叹的事情——**跨越每个分部的 284 个 agents**，并得到了来自世界各地贡献者社区的支持。本仓库中的每一个 agent 都存在，因为有人认真地撰写、测试并分享了它。
 
 感谢所有提交 PR、创建 issue、发起 Discussion，或只是尝试某个 agent 并告诉我们哪些有效的人——谢谢你们。你们就是 The Agency 不断变得更好的原因。
 

@@ -682,5 +682,9 @@
   "Electrical Engineer": {
     "name": "电气工程师",
     "description": "电信站点电力系统、直流电源选型、接地防雷，以及可执行的电气校验规则"
+  },
+  "FEA & Abaqus Engineer": {
+    "name": "FEA 与 Abaqus 工程师",
+    "description": "Abaqus 有限元建模、Python 脚本、网格收敛，以及对照解析解或实验数据的验证确认"
   }
 }
