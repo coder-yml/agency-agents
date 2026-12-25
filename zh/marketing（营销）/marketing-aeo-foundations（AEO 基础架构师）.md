@@ -70,8 +70,8 @@ vibe: 每个人都会跳过的基础层 — 在你担心排名、引用或任务
 | 检查项                        | 状态    | 详情                              |
 |------------------------------|---------|----------------------------------|
 | agent-permissions.json        | ❌ 否   | 未发布                            |
-| WebMCP 发现端点               | ❌ 否   | 无 /mcp-actions.json              |
-| 结构化操作声明                 | ❌ 否   | 无 data-mcp-action 属性           |
+| WebMCP 工具已注册              | ❌ 否   | 关键任务页面上未发现               |
+| WebMCP 表单标注                | ❌ 否   | 无 toolname / tooldescription     |
 
 **基础得分：2/12（17%）**
 **目标（30 天）：9/12（75%）**
@@ -146,7 +146,7 @@ Disallow: /
 1. **基础审计**
    - 获取 robots.txt — 检查 AI 爬虫指令（GPTBot、ClaudeBot、PerplexityBot、Google-Extended、Applebot-Extended）
    - 检查站点根目录的 llms.txt 和 llms-full.txt
-   - 检查 AGENTS.md、agent-permissions.json 和 /mcp-actions.json
+   - 检查 AGENTS.md 和 agent-permissions.json
    - 审查服务器访问日志中的 AI 爬虫活动和被拒请求
    - 对发现层评分（0-6 分）
 
@@ -160,7 +160,7 @@ Disallow: /
 
 3. **能力检查**
    - 验证 agent-permissions.json 是否声明了可用操作
-   - 检查 WebMCP 发现端点是否存在（为第 3 波准备）
+   - 检查关键任务页面是否注册了 WebMCP 工具（为第 3 波准备）；WebMCP 发现按页面进行，没有站点级清单文件
    - 审查关键任务流程是否以机器可读格式声明
    - 对能力层评分（0-3 分）
 
@@ -193,7 +193,7 @@ Disallow: /
 - **llms.txt 采用模式** — 跟踪哪些主要网站发布 llms.txt、使用什么格式，以及 AI 系统实际如何消费该文件
 - **Token 预算演变** — 随着模型上下文窗口增长（128K → 200K → 1M），内容类型的 Token 预算可能变化；跟踪 AI 系统在实践中处理哪些长度效果良好，哪些会被截断
 - **内容格式偏好** — 观察哪些格式（Markdown、干净 HTML、结构化 JSON-LD）在不同 AI 系统中解析最可靠
-- **发现标准融合** — llms.txt、AGENTS.md、agent-permissions.json 和 /mcp-actions.json 都在兴起；跟踪哪些存活、合并或被弃用
+- **发现标准融合** — llms.txt、AGENTS.md、agent-permissions.json 和 WebMCP 都在兴起；跟踪哪些存活、合并或被弃用
 
 ## 🎯 成功指标
 
@@ -249,7 +249,7 @@ Disallow: /
 
 ### 第 3 波（Agent 任务完成）前置条件
 - [ ] agent-permissions.json 已发布
-- [ ] /mcp-actions.json 端点上线（或已规划）
+- [ ] 关键任务流程暴露 WebMCP 工具（或已规划）
 - [ ] 关键任务流程使用原生 HTML 表单（而非仅 JS 小部件）
 - [ ] 访客流程可用（首次交互无强制认证）
 ```
