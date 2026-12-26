@@ -240,7 +240,7 @@ OpenClaw 的 workspace 格式，并帮助其他工具解析你的代理：
 
 1. **`tools.json`**——添加一个条目，包含 `id`、`label`、`kebab`、`format`、`installKind`、`dest`，以及 detect/version/scope 和显示字段。若你的工具所渲染的文件与其他工具的字节级输出完全相同，请**复用现有的 `format`**（例如，消费 `SKILL.md` 的工具共享 `"format": "skill-md"`——无需新的渲染器）。将 `installKind` 设置为 `per-agent`、`roster` 或 `plugin`。除非 [app](https://github.com/msitarzewski/agency-agents-app) 为其提供品牌 SVG，否则将 `icon` 设为 `null`。
 2. **`scripts/convert.sh`**——添加一个 `convert_<tool>()`（或复用共享的 `format` 渲染器），并将其接入工具列表和 `--help`。
-3. **`scripts/install.sh`**——添加一个 `install_<tool>()`，并将其注册到 `ALL_TOOLS` 中，以及 detection/labeling 和 `--help`。
+3. **`scripts/install.sh`**——添加一个 `install_<tool>()`，并将其注册到 `ALL_TOOLS` 中，以及 detection/labeling 和 `--help`。用 `install_file` 写入文件，它会保留用户自己的文件；不要改动 `predates_records`：它只列出在安装器开始保留记录之前就已安装的工具。
 4. **`.gitignore`**——为你的工具在 `integrations/<tool>/` 下生成的输出添加一条规则。**这一步是必需的，而且很容易遗漏。** 转换后的代理/技能文件由 `convert.sh` 在本地生成，且**绝不会提交**（见下方“我们始终会关闭的事项”）——只有 `integrations/<tool>/README.md` 会被跟踪。请匹配现有的按工具条目。
 5. **`integrations/<tool>/README.md`**——为该集成编写一份简短文档（每个工具都有一份；这是该工具目录中唯一被提交的文件）。
 6. **运行 `./scripts/check-tools.sh`**——它必须通过。它会交叉检查 `tools.json` 与 `install.sh` 和 `convert.sh`，并标记任何缺失项。

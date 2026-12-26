@@ -818,6 +818,8 @@ The Agency 与 Claude Code 原生兼容，并提供转换与安装脚本，因�
 ./scripts/install.sh --no-interactive --tool all
 ```
 
+**再次安装** — 自安装器写入之后被改动过的文件会被保留并报告，而不会被覆盖。如果某个文件内容不同，且安装器没有它的记录（例如来自更早的安装），安装器会在 `~/.local/state/agency-agents/backups/` 中保存一份副本，更新该文件，并打印如何恢复你的版本。已恢复的文件此后会被一直保留。若要把某一个被保留的文件切换为当前 Agency 版本，请先把你的文件移走，再重新运行安装器。若要切换某个工具的全部文件（例如用桌面应用更新过它们之后），删除 `~/.local/state/agency-agents/records/<tool>` 再重新运行：这些文件会先被备份。Hermes 是例外：它的插件目录会被整体替换。安装进行期间请避免保存这些文件：恰好在文件被替换的瞬间保存的编辑仍可能丢失。如果同一工具的两次安装重叠，其中一次可能失败；重新运行即可。
+
 **更快的运行方式（并行）** — 在多核机器上，使用 `--parallel` 让每个工具并行处理。不同工具之间的输出顺序是非确定性的。交互式与非交互式安装都适用：例如 `./scripts/install.sh --interactive --parallel`（先选择工具，再并行安装）或 `./scripts/install.sh --no-interactive --parallel`。作业数量默认使用 `nproc`（Linux）、`sysctl -n hw.ncpu`（macOS）或 4；可用 `--jobs N` 覆盖。
 
 ```bash
