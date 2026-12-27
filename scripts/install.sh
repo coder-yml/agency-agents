@@ -28,6 +28,7 @@
 #   hermes       -- Copy lazy-router plugin to ~/.hermes/plugins/ and enable it
 #   vibe         -- Copy agents and prompts to ~/.vibe/agents/ and ~/.vibe/prompts/
 #   dsh          -- Copy skills to ~/.dsh/skills/ (user-wide) or .dsh/skills/ (project)
+#   trae         -- Copy skills to ~/.trae/skills/ (user-wide) or .trae/skills/ (project)
 #   all          -- Install for all detected tools (default)
 #
 # Selection (compose freely; empty = everything):
@@ -61,7 +62,7 @@
 # Env: CLAUDE_CONFIG_DIR, COPILOT_AGENT_DIR, CURSOR_RULES_DIR, GEMINI_AGENTS_DIR,
 #      OPENCODE_AGENTS_DIR, OPENCLAW_DIR, QWEN_AGENTS_DIR, ZCODE_AGENTS_DIR,
 #      CODEX_AGENTS_DIR, OSAURUS_SKILLS_DIR, HERMES_HOME, HERMES_PLUGIN_DIR,
-#      VIBE_HOME, DSH_HOME, DSH_SKILLS_DIR
+#      VIBE_HOME, DSH_HOME, DSH_SKILLS_DIR, TRAE_SKILLS_DIR
 #      override default install paths (checked before hardcoded defaults).
 #
 # --- USAGE-END ---  (sentinel for usage(); do not remove)
@@ -140,7 +141,7 @@ INTEGRATIONS="$REPO_ROOT/integrations"
 # shellcheck source=lib.sh
 . "$SCRIPT_DIR/lib.sh"
 
-ALL_TOOLS=(claude-code copilot antigravity gemini-cli opencode openclaw cursor aider windsurf qwen zcode kimi codex osaurus hermes vibe dsh)
+ALL_TOOLS=(claude-code copilot antigravity gemini-cli opencode openclaw cursor aider windsurf qwen zcode kimi codex osaurus hermes vibe dsh trae)
 
 # The division set is derived from divisions.json (the single source of truth)
 # so the installer can never drift from the catalog — a hardcoded copy silently
@@ -429,6 +430,8 @@ copy_file() {
       same_file "$src" "$record" && return 0
     elif [[ -e "$record" ]]; then
       same_file "$target" "$record" || {
+        # An overlapping install may have just put this same version in place.
+        [[ ! -L "$target" ]] && same_file "$src" "$target" && return 0
         keep_file "$target" "it changed after this script installed it (you, or another program such as the desktop app)"; return 0; }
     elif ! predates_records "$INSTALL_TOOL"; then
       keep_file "$target" "it was not installed by this script"; return 0
@@ -444,6 +447,10 @@ copy_file() {
     if mv -n -- "$p" "$pending" && [[ ! -e "$p" ]]; then announced=true; else rm -f -- "$p" || true; fi
   fi
   if ! $announced; then
+    if [[ -e "$p" || -L "$p" ]]; then
+      err "$INSTALL_TOOL: $p is in the way, perhaps left by an install that was stopped; left $target unchanged. Move it away and run again."
+      return 1
+    fi
     err "$INSTALL_TOOL: could not write an install record in $HOME/.local/state/agency-agents; left $target unchanged."
     return 1
   fi
@@ -468,16 +475,16 @@ is_shortcut() {
 # replace_file <src> <target> <dir> <full path> <record> — put our version in
 # place. The old file is moved aside and checked before it is deleted, and the
 # new one never replaces a file that appeared meanwhile, so a save or another
-# install at the wrong moment is kept. Returns 2 when it kept such a file.
+# install at the wrong moment is kept. Returns 2 when it left such a file.
 replace_file() {
   local src="$1" target="$2" full="$4" known="$5"
   local staged="${3%/}/.${2##*/}.agency-new.$$" aside="${3%/}/.${2##*/}.agency-old.$$" moved=false ours=true
-  local left link="" relink=""
+  local left link="" relink="" old="${3%/}/.${2##*/}.agency-old."
   [[ -L "$target" ]] && link="$(readlink "$target")"
-  for left in "${3%/}/.${2##*/}.agency-old."*; do
+  for left in "$old"*; do
     [[ -e "$left" || -L "$left" ]] || continue
-    [[ "${left##*.agency-old.}" =~ ^[0-9]+$ ]] || continue   # not a name we use
-    warn "$INSTALL_TOOL: found $left, from another install that is still running or was stopped. Wait until all installs finish, then check it for your changes before deleting it."
+    [[ "${left#"$old"}" =~ ^[0-9]+$ ]] || continue   # not a name we use
+    warn "$INSTALL_TOOL: found $left, set aside by an earlier install or one that is still running. Wait until all installs finish, then check it for your changes before deleting it."
     if [[ "$left" == "$aside" ]]; then err "$INSTALL_TOOL: left $target unchanged."; return 1; fi
   done
   if [[ -e "$target" && ! -L "$target" ]]; then
@@ -490,6 +497,9 @@ replace_file() {
     fi
   fi
   if ! write_new "$src" "$staged"; then
+    if [[ -e "$staged" || -L "$staged" ]]; then
+      err "$INSTALL_TOOL: $staged is in the way, perhaps left by an install that was stopped; left $target unchanged. Move it away and run again."; return 1
+    fi
     err "$INSTALL_TOOL: could not write in $3; left $target unchanged."; return 1
   fi
   if [[ -e "$target" || -L "$target" ]]; then
@@ -540,6 +550,9 @@ replace_file() {
   elif [[ ! -e "$target" && ! -L "$target" ]]; then
     err "$INSTALL_TOOL: could not write $target."; return 1
   fi
+  # An overlapping install may have put this same version in place; it also
+  # writes the record. There is nothing to report.
+  [[ ! -L "$target" ]] && same_file "$src" "$target" && return 2
   keep_file "$target" "it changed while this script was running"
   return 2
 }
@@ -606,7 +619,7 @@ path_collision_group() {
   case "$1" in
     claude-code|copilot|gemini-cli|opencode|qwen|zcode)
                                      printf 'agent-md' ;;       # <slug>.md, or the source's name
-    antigravity|osaurus|dsh)         printf 'agency-skill' ;;   # agency-<slug>/SKILL.md
+    antigravity|osaurus|dsh|trae)    printf 'agency-skill' ;;   # agency-<slug>/SKILL.md
     *)                               printf '' ;;
   esac
 }
@@ -646,6 +659,7 @@ resolve_dest() {
     hermes)      var="HERMES_PLUGIN_DIR" ;;
     vibe)        var="VIBE_HOME" ;;
     dsh)         var="DSH_SKILLS_DIR" ;;
+    trae)        var="TRAE_SKILLS_DIR" ;;
   esac
   if [[ -n "$var" && -n "${!var:-}" ]]; then
     if [[ "$tool" == "claude-code" ]]; then
@@ -673,7 +687,7 @@ resolve_tool_path() {
     zcode) bin="zcode" ;;
     kimi) bin="kimi" ;; codex) bin="codex" ;; antigravity) bin="" ;;
     osaurus) bin="osaurus" ;; hermes) bin="hermes" ;; vibe) bin="vibe" ;;
-    dsh) bin="dsh" ;;
+    dsh) bin="dsh" ;; trae) bin="trae" ;;
   esac
   [[ -n "$bin" ]] && command -v "$bin" 2>/dev/null
 }
@@ -793,6 +807,7 @@ detect_osaurus()      { command -v osaurus >/dev/null 2>&1 || [[ -d "${HOME}/.os
 detect_hermes()       { command -v hermes >/dev/null 2>&1 || [[ -d "${HERMES_HOME:-${HOME}/.hermes}" ]]; }
 detect_vibe()         { command -v vibe >/dev/null 2>&1 || [[ -d "${VIBE_HOME:-${HOME}/.vibe}" ]]; }
 detect_dsh()          { command -v dsh >/dev/null 2>&1 || [[ -d "${DSH_HOME:-${HOME}/.dsh}" ]]; }
+detect_trae()         { command -v trae >/dev/null 2>&1 || [[ -d "${HOME}/.trae" || -d "${HOME}/.trae-cn" ]]; }
 
 is_detected() {
   case "$1" in
@@ -813,6 +828,7 @@ is_detected() {
     hermes)      detect_hermes      ;;
     vibe)        detect_vibe        ;;
     dsh)         detect_dsh         ;;
+    trae)        detect_trae        ;;
     *)           return 1 ;;
   esac
 }
@@ -837,6 +853,7 @@ tool_label() {
     hermes)      printf "%-14s  %s" "Hermes"       "(~/.hermes/plugins)"     ;;
     vibe)        printf "%-14s  %s" "Mistral Vibe" "(~/.vibe/agents)"        ;;
     dsh)         printf "%-14s  %s" "DeepSeek Harness" "(~/.dsh/skills)"     ;;
+    trae)        printf "%-14s  %s" "Trae"         "(~/.trae/skills)"        ;;
   esac
 }
 
@@ -960,7 +977,7 @@ tool_simple_name() {
     claude-code) echo "Claude Code";; copilot) echo "Copilot";; antigravity) echo "Antigravity";;
     gemini-cli) echo "Gemini CLI";; opencode) echo "OpenCode";; openclaw) echo "OpenClaw";;
     cursor) echo "Cursor";; aider) echo "Aider";; windsurf) echo "Windsurf";;
-    qwen) echo "Qwen Code";; zcode) echo "ZCode";; kimi) echo "Kimi Code";; codex) echo "Codex";; osaurus) echo "Osaurus";; dsh) echo "DeepSeek Harness";; *) echo "$1";;
+    qwen) echo "Qwen Code";; zcode) echo "ZCode";; kimi) echo "Kimi Code";; codex) echo "Codex";; osaurus) echo "Osaurus";; dsh) echo "DeepSeek Harness";; trae) echo "Trae";; *) echo "$1";;
   esac
 }
 
@@ -1204,6 +1221,36 @@ install_dsh() {
   if command -v dsh >/dev/null 2>&1; then
     warn "DeepSeek Harness: activate an agent with /agency-<slug> or by name in conversation."
   fi
+}
+
+# Trae (international) reads user skills from ~/.trae/skills and Trae CN from
+# ~/.trae-cn/skills; both read <project>/.trae/skills. Default to Trae CN's
+# directory only when it is the one present.
+trae_user_skills_dir() {
+  if [[ ! -d "${HOME}/.trae" && -d "${HOME}/.trae-cn" ]]; then
+    printf '%s' "${HOME}/.trae-cn/skills"
+  else
+    printf '%s' "${HOME}/.trae/skills"
+  fi
+}
+
+install_trae() {
+  local src="$INTEGRATIONS/trae"
+  local dest; dest="$(resolve_dest trae "$(trae_user_skills_dir)")"
+  local count=0
+  [[ -d "$src" ]] || { err "integrations/trae missing. Run convert.sh first."; return 1; }
+  mkdir -p "$dest"
+  local d
+  while IFS= read -r -d '' d; do
+    local name; name="$(basename "$d")"
+    slug_allowed "$name" || continue
+    skip_linked_dir "$dest/$name" && continue
+    mkdir -p "$dest/$name"
+    install_file "$d/SKILL.md" "$dest/$name/SKILL.md"
+    incr count
+  done < <(find "$src" -mindepth 1 -maxdepth 1 -type d -print0)
+  ok "Trae: $count skills -> $dest"
+  warn "Trae: set TRAE_SKILLS_DIR=.trae/skills (in a project) to install there instead."
 }
 
 install_gemini_cli() {
@@ -1818,6 +1865,7 @@ install_tool() {
     hermes)      install_hermes      ;;
     vibe)        install_vibe        ;;
     dsh)         install_dsh         ;;
+    trae)        install_trae        ;;
   esac
 }
 
@@ -2039,9 +2087,9 @@ main() {
   box_bot
   printf "\n"
   if [[ -s "$SKIPPED_LOG" ]]; then
-    warn "Not installed: $(wc -l < "$SKIPPED_LOG" | tr -d ' ') file(s) whose destination is an existing user file or foreign symlink:"
+    warn "Not installed: $(wc -l < "$SKIPPED_LOG" | tr -d ' ') file(s), for the reasons shown:"
     sed 's/^/    /' "$SKIPPED_LOG" >&2
-    warn "Move or remove those destinations, then re-run to install them."
+    warn "To install one of these, move what is there now somewhere safe, then run again."
   fi
   dim "  Run ./scripts/convert.sh to regenerate after adding or editing agents."
   printf "\n"
