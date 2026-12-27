@@ -20,6 +20,7 @@
 - **Osaurus** -- 在 `osaurus/` 中生成的 `SKILL.md` skills
 - **[Hermes](hermes（Hermes集成）/README（集成说明）.md)** -- 生成的 lazy-router 插件
 - **[DeepSeek Harness](#deepseek-harness)** — `dsh/` 中的 `SKILL.md` skills，安装到 `~/.dsh/skills/`
+- **[Trae](#trae)** — `trae/` 中的 `SKILL.md` skills，安装到 `~/.trae/skills/`
 
 ## 快速安装
 
@@ -262,3 +263,16 @@ cd /your/project && /path/to/agency-agents/scripts/install.sh --tool qwen
 ```
 
 详情请参见 [dsh/README.md](dsh（DeepSeek%20Harness集成）/README（集成说明）.md)。
+
+---
+
+## Trae
+
+每个 agent 都会变成一个 Trae skill，即 `agency-<slug>/SKILL.md`，并安装到 `~/.trae/skills/`（当只存在 `~/.trae-cn` 时则为 `~/.trae-cn/skills/`）。对于项目范围的 skills，在项目根目录通过完整路径运行安装器，并设置 `TRAE_SKILLS_DIR=.trae/skills`。
+
+```bash
+./scripts/convert.sh --tool trae
+./scripts/install.sh --tool trae
+```
+
+详情请参见 [trae/README.md](trae（Trae集成）/README（集成说明）.md)。

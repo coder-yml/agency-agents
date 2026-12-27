@@ -14,6 +14,12 @@
 >
 > **→ [下载最新版本](https://github.com/msitarzewski/agency-agents-app/releases/latest) · [agencyagents.app](https://agencyagents.app)**
 
+### 让 The Agency 持续运转
+
+The Agency 免费且采用 MIT 许可，由 [Michael Sitarzewski](https://github.com/msitarzewski) 和贡献者社区维护。赞助帮助支付评审、测试及其背后的工具费用，以及 Michael 的其他开源项目。**目标是在所有这些项目中总共获得 30 位月度赞助者。**
+
+**[成为赞助者](https://github.com/sponsors/msitarzewski)** · **在工作中使用？** [把公司 logo 放在这里](SPONSORS（赞助说明）.md)。
+
 ---
 
 ## 🚀 这是什么？
@@ -66,7 +72,7 @@ cp engineering/*.md ~/.claude/agents/
 
 浏览下面的 agents，并复制/改造你需要的那些！
 
-### 选项 4：与其他工具配合使用（GitHub Copilot、Antigravity、Gemini CLI、OpenCode、OpenClaw、Cursor、Aider、Windsurf、Kimi Code、Codex、Osaurus、Hermes、Mistral Vibe、DeepSeek Harness）
+### 选项 4：与其他工具配合使用（GitHub Copilot、Antigravity、Gemini CLI、OpenCode、OpenClaw、Cursor、Aider、Windsurf、Kimi Code、Codex、Osaurus、Hermes、Mistral Vibe、DeepSeek Harness、Trae）
 
 ```bash
 # 步骤 1 -- 为所有支持的工具生成集成文件
@@ -90,6 +96,7 @@ cp engineering/*.md ~/.claude/agents/
 ./scripts/install.sh --tool hermes
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
+./scripts/install.sh --tool trae
 ```
 
 **只安装你需要的团队**（不是每个人都想要所有分部）：
@@ -757,6 +764,7 @@ The Agency 与 Claude Code 原生兼容，并提供转换与安装脚本，因�
 - **Osaurus** -- `SKILL.md` skills -> `~/.osaurus/skills/`
 - **[Hermes](integrations（集成）/hermes（Hermes集成）/README（集成说明）.md)** -- lazy-router 插件 -> `~/.hermes/plugins/`
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** — `SKILL.md` skills → `~/.dsh/skills/`（用户）或 `.dsh/skills/`（项目）
+- **[Trae](https://www.trae.ai)** — `SKILL.md` skills → `~/.trae/skills/`（用户）或 `.trae/skills/`（项目）
 
 ---
 
@@ -1092,6 +1100,24 @@ DSH_SKILLS_DIR=.dsh/skills ./scripts/install.sh --tool dsh
 ```
 
 详见 [integrations/dsh/README.md](integrations（集成）/dsh（DeepSeek%20Harness集成）/README（集成说明）.md)。
+</details>
+
+<details>
+<summary><strong>Trae</strong></summary>
+
+每个 agent 都会成为一个 Trae skill（带有 Agent-Skills frontmatter 的 `SKILL.md`），位于 `~/.trae/skills/agency-<slug>/`（Trae CN：`~/.trae-cn/skills/`）。
+
+```bash
+./scripts/convert.sh --tool trae
+./scripts/install.sh --tool trae
+```
+
+项目级安装：在项目根目录运行，并使用本仓库副本的完整路径。Trae 只从你信任的文件夹加载项目 skills。
+```bash
+TRAE_SKILLS_DIR=.trae/skills /path/to/agency-agents/scripts/install.sh --tool trae
+```
+
+详见 [integrations/trae/README.md](integrations（集成）/trae（Trae集成）/README（集成说明）.md)。
 </details>
 
 ---
