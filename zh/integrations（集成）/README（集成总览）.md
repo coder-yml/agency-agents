@@ -21,6 +21,7 @@
 - **[Hermes](hermes（Hermes集成）/README（集成说明）.md)** -- 生成的 lazy-router 插件
 - **[DeepSeek Harness](#deepseek-harness)** — `dsh/` 中的 `SKILL.md` skills，安装到 `~/.dsh/skills/`
 - **[Trae](#trae)** — `trae/` 中的 `SKILL.md` skills，安装到 `~/.trae/skills/`
+- **[MiniMax Code](#minimax-code)** — `mcode/` 中的 `SKILL.md` skills，安装到 `~/.minimax/skills/`
 
 ## 快速安装
 
@@ -276,3 +277,16 @@ cd /your/project && /path/to/agency-agents/scripts/install.sh --tool qwen
 ```
 
 详情请参见 [trae/README.md](trae（Trae集成）/README（集成说明）.md)。
+
+---
+
+## MiniMax Code
+
+每个 agent 都会变成一个 MiniMax Code skill，即 `agency-<slug>/SKILL.md`，并安装到 `${MINIMAX_DATA_DIR:-~/.minimax}/skills/`。对于项目范围的 skills，在项目根目录通过完整路径运行安装器，并加上 `--path .minimax/skills`。
+
+```bash
+./scripts/convert.sh --tool mcode
+./scripts/install.sh --tool mcode
+```
+
+详情请参见 [mcode/README.md](mcode（MiniMax%20Code集成）/README（集成说明）.md)。

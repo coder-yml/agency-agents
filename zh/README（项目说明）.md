@@ -72,7 +72,7 @@ cp engineering/*.md ~/.claude/agents/
 
 浏览下面的 agents，并复制/改造你需要的那些！
 
-### 选项 4：与其他工具配合使用（GitHub Copilot、Antigravity、Gemini CLI、OpenCode、OpenClaw、Cursor、Aider、Windsurf、Kimi Code、Codex、Osaurus、Hermes、Mistral Vibe、DeepSeek Harness、Trae）
+### 选项 4：与其他工具配合使用（GitHub Copilot、Antigravity、Gemini CLI、OpenCode、OpenClaw、Cursor、Aider、Windsurf、Kimi Code、Codex、Osaurus、Hermes、Mistral Vibe、DeepSeek Harness、Trae、MiniMax Code）
 
 ```bash
 # 步骤 1 -- 为所有支持的工具生成集成文件
@@ -97,6 +97,7 @@ cp engineering/*.md ~/.claude/agents/
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
 ./scripts/install.sh --tool trae
+./scripts/install.sh --tool mcode
 ```
 
 **只安装你需要的团队**（不是每个人都想要所有分部）：
@@ -751,7 +752,7 @@ The Agency 与 Claude Code 原生兼容，并提供转换与安装脚本，因�
 
 - **[Claude Code](https://claude.ai/code)** — 原生 `.md` agents，无需转换 → `~/.claude/agents/`
 - **[GitHub Copilot](https://github.com/copilot)** — 原生 `.md` agents，无需转换 → `~/.github/agents/` + `~/.copilot/agents/`
-- **[Antigravity](https://github.com/google-gemini/antigravity)** — 每个 agent 一个 `SKILL.md` → `~/.gemini/config/skills/`
+- **[Antigravity](https://antigravity.google/)** — 每个 agent 一个 `SKILL.md` → `~/.gemini/config/skills/`
 - **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** -- `.md` agent 文件 -> `~/.gemini/agents/`
 - **[OpenCode](https://opencode.ai)** — `.md` agent 文件 → `.opencode/agents/`
 - **[Cursor](https://cursor.sh)** — `.mdc` 规则文件 → `.cursor/rules/`
@@ -765,6 +766,7 @@ The Agency 与 Claude Code 原生兼容，并提供转换与安装脚本，因�
 - **[Hermes](integrations（集成）/hermes（Hermes集成）/README（集成说明）.md)** -- lazy-router 插件 -> `~/.hermes/plugins/`
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** — `SKILL.md` skills → `~/.dsh/skills/`（用户）或 `.dsh/skills/`（项目）
 - **[Trae](https://www.trae.ai)** — `SKILL.md` skills → `~/.trae/skills/`（用户）或 `.trae/skills/`（项目）
+- **[MiniMax Code](https://code.minimax.io)** — `SKILL.md` skills → `~/.minimax/skills/`（用户）或 `.minimax/skills/`（项目）
 
 ---
 
@@ -1118,6 +1120,29 @@ TRAE_SKILLS_DIR=.trae/skills /path/to/agency-agents/scripts/install.sh --tool tr
 ```
 
 详见 [integrations/trae/README.md](integrations（集成）/trae（Trae集成）/README（集成说明）.md)。
+</details>
+
+<details>
+<summary><strong>MiniMax Code</strong></summary>
+
+每个 agent 都会成为一个 MiniMax Code skill（带有 Agent-Skills frontmatter 的 `SKILL.md`），位于 `${MINIMAX_DATA_DIR:-$HOME/.minimax}/skills/agency-<slug>/`。
+
+```bash
+./scripts/convert.sh --tool mcode
+./scripts/install.sh --tool mcode
+```
+
+项目级安装：在项目根目录运行，并使用本仓库副本的完整路径。
+```bash
+/path/to/agency-agents/scripts/install.sh --tool mcode --path .minimax/skills
+```
+
+输入 `/` 和 agent 名称即可使用：
+```
+/agency-frontend-developer review this React component
+```
+
+安装更少的 agents、自定义数据目录及其他细节，详见 [integrations/mcode/README.md](integrations（集成）/mcode（MiniMax%20Code集成）/README（集成说明）.md)。
 </details>
 
 ---
