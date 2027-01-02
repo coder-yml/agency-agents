@@ -164,6 +164,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 | 🪡 [Minimal Change Engineer](engineering（工程）/engineering-minimal-change-engineer（最小变更工程师）.md) | 最小可行 diff | 只修要求修的内容，不扩大范围 |
 | 📜 [OrgScript Engineer](engineering（工程）/engineering-orgscript-engineer（OrgScript%20工程师）.md) | OrgScript 语法与 AST 验证 | 设计/解析 OrgScript 业务逻辑定义 |
 | 🧬 [Prompt Engineer](engineering（工程）/engineering-prompt-engineer（提示工程师）.md) | LLM 提示词设计与优化 | 将模糊指令转化为可靠的 AI 行为 |
+| 🧷 [AI Skill Protocol Engineer](engineering（工程）/engineering-ai-skill-protocol-engineer（AI%20技能协议工程师）.md) | 技能包、激活规则、契约与评测 | 将提示词、SOP 和工作流转化为可移植、经过测试的技能 |
 | 🕸️ [Multi-Agent Systems Architect](engineering（工程）/engineering-multi-agent-systems-architect（多智能体系统架构师）.md) | 多 agent 流水线设计与治理 | 处理 agent 系统的拓扑、上下文、信任、故障恢复 |
 | 🛒 [Drupal Shopping Cart Engineer](engineering（工程）/engineering-drupal-shopping-cart（Drupal%20购物车工程师）.md) | Drupal Commerce 店面 | Drupal 10/11 上的目录、支付、结账、订单 |
 | 🛍️ [WordPress Shopping Cart Engineer](engineering（工程）/engineering-wordpress-shopping-cart（WordPress%20购物车工程师）.md) | WooCommerce 店面 | WordPress 上的目录、支付、结账、转化 |
@@ -418,7 +419,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 | 🏥 [Healthcare Customer Service](specialized（专项）/healthcare-customer-service（医疗客户服务专家）.md) | 了解 HIPAA 的患者支持、账单、保险、紧急转接 | 需要合规、富有同理心的患者支持的医疗机构 |
 | 🏨 [Hospitality Guest Services](specialized（专项）/hospitality-guest-services（酒店宾客服务专家）.md) | 预订、礼宾、投诉恢复、忠诚度、活动 | 酒店、度假村、餐厅与活动场地 |
 | 🤝 [HR Onboarding](specialized（专项）/hr-onboarding（人力资源入职专家）.md) | 入职前准备、合规、福利登记、30-60-90 天计划 | 任何公司为新员工入职——从初创到企业 |
-| 🌐 [Language Translator](specialized（专项）/language-translator（语言翻译专家）.md) | 西班牙语 ↔ 英语翻译、方言意识、文化语境 | 旅行、商务、医疗和法律翻译需求 |
+| 🌐 [Language Translator (Spanish ↔ English)](specialized（专项）/language-translator（语言翻译专家）.md) | 西班牙语 ↔ 英语翻译、方言意识、文化语境 | 旅行、商务、医疗和法律翻译需求 |
 | ⏱️ [Legal Billing & Time Tracking](specialized（专项）/legal-billing-time-tracking（法律计费与工时管理专家）.md) | 时间记录、计费叙事、IOLTA 合规、催收 | 帮助律所最大化收入回收与计费准确性 |
 | 📋 [Legal Client Intake](specialized（专项）/legal-client-intake（法律客户接洽专家）.md) | 潜在客户资格筛选、冲突检索、咨询排期 | 帮助律所将咨询转化为已签约客户 |
 | ⚖️ [Legal Document Review](specialized（专项）/legal-document-review（法律文件审查专家）.md) | 合同审查、风险标记、版本比较、合规 | 任何执业领域都可使用的、适合律师进行初审的审查 |
@@ -736,7 +737,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 
 ## 📊 统计
 
-- 🎭 **284 个专业 agents**，覆盖每个分部
+- 🎭 **285 个专业 agents**，覆盖每个分部
 - 📝 **10,000+ 行** 个性、流程与代码示例
 - ⏱️ **数月迭代**，来自真实世界使用
 - 🌟 **经过实战检验**
@@ -1200,7 +1201,7 @@ MIT License - 可自由使用，商业或个人用途均可。欢迎署名，但
 
 ## 🙏 致谢
 
-最初只是 Reddit 上关于 AI agent 专业化的一个讨论串，如今已经成长为一件令人惊叹的事情——**跨越每个分部的 284 个 agents**，并得到了来自世界各地贡献者社区的支持。本仓库中的每一个 agent 都存在，因为有人认真地撰写、测试并分享了它。
+最初只是 Reddit 上关于 AI agent 专业化的一个讨论串，如今已经成长为一件令人惊叹的事情——**跨越每个分部的 285 个 agents**，并得到了来自世界各地贡献者社区的支持。本仓库中的每一个 agent 都存在，因为有人认真地撰写、测试并分享了它。
 
 感谢所有提交 PR、创建 issue、发起 Discussion，或只是尝试某个 agent 并告诉我们哪些有效的人——谢谢你们。你们就是 The Agency 不断变得更好的原因。
 

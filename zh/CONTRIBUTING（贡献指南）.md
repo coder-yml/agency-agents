@@ -95,7 +95,7 @@ description: One-line description of the agent's specialty and focus
 color: colorname or "#hexcode"        # see the note below — not any name works
 emoji: 🎯
 vibe: One-line personality hook — what makes this agent memorable
-services:                              # optional — only if the agent requires external services
+services:                              # only if it uses outside services; add "(optional)" to the name if it works without one
   - name: Service Name
     url: https://service-url.com
     tier: free                         # free, freemium, or paid
@@ -216,9 +216,15 @@ OpenClaw 的 workspace 格式，并帮助其他工具解析你的代理：
    其下仍应保留一个有用的人设、工作流和专业能力
 3. **不要重复供应商文档**——引用它们，不要复述它们。
    代理文件应当读起来像一个代理，而不是入门指南
-4. **优先选择有免费层级的服务**，这样贡献者可以测试代理
+4. **绝不能要求付费服务**——如果代理需要外部服务，必须有免费使用方式，
+   并且代理要清楚说明它需要什么。免费方式必须覆盖代理所做的事，会到期的试用
+   不算。付费服务可以作为可选项。唯一例外是某个付费平台的专家，例如 Salesforce
+   或 ArcGIS，且仅当你不拥有该平台、也不在该平台任职时
 5. **披露任何关联**——如果你拥有、维护、就职于或受雇于你的代理所点名的服务，
    即使该服务只是可选项，也要在 PR 描述中说明。仅有关联本身不会成为 PR 的减分项
+
+这里不是为你的项目积累受众的地方。如果你拥有某项服务或在那里任职，
+代理可以在有助于完成工作的地方提到它，但必须在没有它的情况下也能工作。
 
 测试标准：*这个代理是为用户而写，还是为供应商而写？* 一个
 通过服务解决用户问题的代理可以放在这里。一个披着代理外衣的

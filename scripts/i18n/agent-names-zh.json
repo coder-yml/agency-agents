@@ -686,5 +686,9 @@
   "FEA & Abaqus Engineer": {
     "name": "FEA 与 Abaqus 工程师",
     "description": "Abaqus 有限元建模、Python 脚本、网格收敛，以及对照解析解或实验数据的验证确认"
+  },
+  "AI Skill Protocol Engineer": {
+    "name": "AI 技能协议工程师",
+    "description": "把提示词、SOP 与工作流工程化为带激活规则、契约和评测的可移植技能包"
   }
 }
